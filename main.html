@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <h1>Plant mood matcher</h1>
+        <p>please enter yout current mood and age and then click submit</p>       
+        <div id="mood" class="center-container">
+            Please enter your current mood:    
+            <select>
+                <option value="">Please select an option</option>
+                <option value="happy">happy</option>
+                <option value="sad">sad</option>
+                <option value="angry">angry</option>
+                <option value="scared">scared</option>
+                <option value="neutral">neutral</option>
+            </select>
+        </div>
+        <div id="input" class="center-container">
+            Please enter your current age:
+            <input type="number">
+        </div>
+        <div class="center-container">
+            <button onclick="submit()">
+                Submit!
+            </button>
+        </div>
+        <script>
+            function submit() {
+                    var age =  document.querySelector("#input input[type='number']").value;
+                    var mood = document.querySelector("#mood select").value;
+                    if (mood !== "" && age > 0) {
+                        console.log("Form submitted");
+                        if (mood === "happy" && age <= 15) {
+                            window.location.href="dandelion.html";
+                        }
+                        else if (age >= 95 && mood==="happy") {
+                            window.location.href="over95.html";
+                        }
+                        else{
+                            alert("Please input a valid age (age cannot be zero) and please enter a valid mood");
+                        }
+                    }
+            }
+        </script>
+    </body>
+    </html>
